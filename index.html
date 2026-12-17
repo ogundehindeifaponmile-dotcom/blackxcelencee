@@ -18,7 +18,7 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
-            <a href="#" class="logo">BLACKXCELLENCEE<span>.</span></a>
+            <a href="index.html" class="logo">BLACKXCELLENCEE<span>.</span></a>
             
             <ul class="nav-links">
                 <li><a href="#music">Music</a></li>
@@ -48,42 +48,46 @@
         <a href="#contact">Contact</a>
     </div>
 
-    <!-- Hero Section (Bento Grid) -->
-    <header class="hero-section">
-        <div class="container">
-            <div class="bento-grid">
-                <!-- Main Featured Story -->
-                <article class="hero-card main-feature">
-                    <img src="https://blackxcellencee.com/wp-content/uploads/2025/07/b29fa8c5-bd46-4885-b3f4-bd4db595cfe3-e1753389378425.jpeg" alt="Mariam Mola">
-                    <div class="card-content">
-                        <span class="tag tag-business">Business</span>
-                        <h2><a href="#">Redemption and Rise: Mariam Mola Builds a £20M Business Empire After Prison</a></h2>
-                    </div>
-                </article>
+    <!-- HERO SLIDER SECTION -->
+    <header class="hero-slider">
+        <div class="slider-container">
+            
+            <!-- Slide 1: Loud Urban Choir (Featured) -->
+            <div class="slide active">
+                <!-- FIRST IMAGE USED HERE FOR HERO -->
+                <img src="https://res.cloudinary.com/dzosy1sic/image/upload/v1797528845/IMG_3681_tqwmjo.jpg" alt="Loud Urban Choir">
+                <div class="slide-content">
+                    <span class="tag tag-music">Music</span>
+                    <h1><a href="loud-choir.html">Loud Urban Choir Denies Involvement in ‘Sing With Loud 2.0’ Concerts</a></h1>
+                    <p>The choir firmly denies any involvement in the events and disowns an associated Talentville Africa programme.</p>
+                    <a href="loud-choir.html" class="btn-primary">Read Full Story</a>
+                </div>
+            </div>
 
-                <!-- Secondary Story 1 -->
-                <article class="hero-card sub-feature">
-                    <img src="https://blackxcellencee.com/wp-content/uploads/2025/07/14251909-c749-4e0f-869e-6bf8e2ee9d23.png" alt="Afrobeats">
-                    <div class="card-content">
-                        <span class="tag tag-music">Music</span>
-                        <h3><a href="#">Rema, Davido, Shallipopi lead list of Afrobeats’ biggest global songs</a></h3>
-                    </div>
-                </article>
+            <!-- Slide 2: Mariam Mola -->
+            <div class="slide">
+                <img src="https://blackxcellencee.com/wp-content/uploads/2025/07/b29fa8c5-bd46-4885-b3f4-bd4db595cfe3-e1753389378425.jpeg" alt="Mariam Mola Business Empire">
+                <div class="slide-content">
+                    <span class="tag tag-business">Business</span>
+                    <h1><a href="#">Redemption and Rise: Mariam Mola Builds a £20M Business Empire After Prison</a></h1>
+                    <p>An inspiring journey of resilience and entrepreneurial success in the modern African business landscape.</p>
+                    <a href="#" class="btn-primary">Read Full Story</a>
+                </div>
+            </div>
 
-                <!-- Secondary Story 2 -->
-                <article class="hero-card sub-feature">
-                    <img src="https://blackxcellencee.com/wp-content/uploads/2025/06/00df6e57fbe3745c854fd8b58f47fe0c-1-e1750886250197.jpg" alt="Politics">
-                    <div class="card-content">
-                        <span class="tag tag-politics">Politics</span>
-                        <h3><a href="#">Tinubu supported June 12 annulment," Sule Lamido drops bombshell</a></h3>
-                    </div>
-                </article>
+            <!-- Slider Controls -->
+            <button class="prev-btn" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="next-btn" onclick="changeSlide(1)">&#10095;</button>
+            
+            <!-- Dots Indicator -->
+            <div class="slider-dots">
+                <span class="dot active" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
             </div>
         </div>
     </header>
 
     <!-- Latest News Section -->
-        <!-- Latest News Section -->
     <section class="latest-news section-padding">
         <div class="container">
             <div class="section-header">
@@ -93,23 +97,7 @@
 
             <div class="news-grid">
                 
-                <!-- NEW ARTICLE: Loud Urban Choir -->
-                <article class="news-card">
-                    <div class="news-img">
-                        <!-- Using the Cloudinary image you provided -->
-                        <img src="https://res.cloudinary.com/dzosy1sic/image/upload/v1797528845/IMG_3681_tqwmjo.jpg" alt="Loud Urban Choir">
-                    </div>
-                    <div class="news-info">
-                        <span class="category">Music</span>
-                        <h3><a href="#">Loud Urban Choir Denies Involvement in ‘Sing With Loud 2.0’ Concerts, Disowns Talentville Africa Event</a></h3>
-                        <p style="color: #b0b0b0; font-size: 0.9rem; margin-bottom: 15px;">
-                            Loud Urban Choir has publicly distanced itself from the upcoming ‘Sing With Loud 2.0’ concerts, firmly denying any involvement...
-                        </p>
-                        <a href="#" class="read-more">Read Story <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <!-- Existing Article 1 -->
+                <!-- Article 1 -->
                 <article class="news-card">
                     <div class="news-img">
                         <img src="https://blackxcellencee.com/wp-content/uploads/2026/03/img_4455-170x300.jpg" alt="Trump">
@@ -121,7 +109,7 @@
                     </div>
                 </article>
 
-                <!-- Existing Article 2 -->
+                <!-- Article 2 -->
                 <article class="news-card">
                     <div class="news-img">
                         <img src="https://blackxcellencee.com/wp-content/uploads/2026/03/img_4453-222x300.jpg" alt="Iran">
@@ -133,8 +121,6 @@
                     </div>
                 </article>
 
-            </div>
-        </div>
                 <!-- Article 3 -->
                 <article class="news-card">
                     <div class="news-img">
@@ -146,6 +132,7 @@
                         <a href="#" class="read-more">Read Story <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </article>
+
             </div>
         </div>
     </section>
