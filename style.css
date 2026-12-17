@@ -339,3 +339,123 @@ img { width: 100%; display: block; object-fit: cover; }
     .newsletter-form { flex-direction: column; }
     .newsletter-form button { padding: 12px; }
 }
+/* --- Hero Slider Styles --- */
+.hero-slider {
+    position: relative;
+    width: 100%;
+    height: 80vh; /* Takes up 80% of screen height */
+    min-height: 500px;
+    overflow: hidden;
+    background: #000;
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    z-index: 1;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image covers area without stretching */
+    filter: brightness(0.6); /* Darkens image so text pops */
+}
+
+.slide-content {
+    position: absolute;
+    bottom: 20%;
+    left: 10%;
+    max-width: 600px;
+    z-index: 3;
+    color: white;
+}
+
+.slide-content h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin: 15px 0;
+    font-weight: 700;
+}
+
+.slide-content p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    color: #e0e0e0;
+}
+
+/* Slider Buttons */
+.prev-btn, .next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    z-index: 10;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.prev-btn { left: 20px; }
+.next-btn { right: 20px; }
+
+.prev-btn:hover, .next-btn:hover {
+    background: var(--accent-blue);
+}
+
+/* Dots */
+.slider-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    height: 12px;
+    width: 12px;
+    background-color: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dot.active, .dot:hover {
+    background-color: var(--accent-blue);
+    transform: scale(1.2);
+}
+
+/* Mobile Responsiveness for Slider */
+@media (max-width: 768px) {
+    .hero-slider { height: 60vh; }
+    .slide-content { 
+        bottom: 10%; 
+        left: 5%; 
+        right: 5%; 
+    }
+    .slide-content h1 { font-size: 1.8rem; }
+    .prev-btn, .next-btn { padding: 10px; font-size: 1rem; }
+}
