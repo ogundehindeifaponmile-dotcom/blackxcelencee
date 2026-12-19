@@ -5,20 +5,210 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blackxcellencee | Best Blog In Africa</title>
     <meta name="description" content="BLACKXCELLENCEE brings you fresh stories and real takes on music, politics, culture, and lifestyle.">
-    <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts -->
+    
+    <!-- Google Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- GLOBAL VARIABLES & RESET --- */
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #ffffff;
+            --text-muted: #b0b0b0;
+            --accent-blue: #0085FF;
+            --accent-hover: #006bcf;
+            --font-main: 'Poppins', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { width: 100%; display: block; object-fit: cover; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 60px 0; }
+        .bg-darker { background-color: #0a0a0a; }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+            padding: 15px 0;
+        }
+
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: -1px; }
+        .logo span { color: var(--accent-blue); }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 500; font-size: 0.95rem; color: var(--text-muted); }
+        .nav-links a:hover { color: var(--accent-blue); }
+
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+        .search-btn { background: none; border: none; color: white; cursor: pointer; font-size: 1.1rem; }
+        .btn-subscribe {
+            background: var(--accent-blue);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .btn-subscribe:hover { background: var(--accent-hover); transform: translateY(-2px); }
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed; top: 0; right: -100%; width: 250px; height: 100vh;
+            background: #1a1a1a; z-index: 2000; padding: 60px 30px;
+            transition: 0.4s ease; display: flex; flex-direction: column; gap: 20px;
+        }
+        .mobile-menu.active { right: 0; }
+        .close-menu { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; cursor: pointer; }
+
+        /* --- HERO SLIDER --- */
+        .hero-slider {
+            position: relative; width: 100%; height: 85vh; min-height: 500px;
+            overflow: hidden; background: #000;
+        }
+        .slider-container { position: relative; width: 100%; height: 100%; }
+        
+        .slide {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0; transition: opacity 0.8s ease-in-out; z-index: 1;
+        }
+        .slide.active { opacity: 1; z-index: 2; }
+        
+        .slide img {
+            width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
+            filter: brightness(0.7);
+        }
+
+        .slide-content {
+            position: absolute; bottom: 15%; left: 5%; max-width: 600px;
+            z-index: 3; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        .slide-content h1 { font-size: 2.5rem; line-height: 1.2; margin: 10px 0; font-weight: 700; }
+        .slide-content p { font-size: 1.1rem; margin-bottom: 25px; color: #f0f0f0; }
+
+        .prev-btn, .next-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid rgba(255,255,255,0.3);
+            padding: 12px; cursor: pointer; font-size: 1.2rem; z-index: 10;
+            border-radius: 50%; width: 45px; height: 45px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .prev-btn { left: 20px; } .next-btn { right: 20px; }
+        .prev-btn:hover, .next-btn:hover { background: var(--accent-blue); border-color: var(--accent-blue); }
+
+        .slider-dots {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+            z-index: 10; display: flex; gap: 10px;
+        }
+        .dot {
+            height: 10px; width: 10px; background-color: rgba(255,255,255,0.4);
+            border-radius: 50%; cursor: pointer; transition: 0.3s;
+        }
+        .dot.active, .dot:hover { background-color: var(--accent-blue); transform: scale(1.2); }
+
+        /* --- LATEST NEWS GRID --- */
+        .section-header { margin-bottom: 40px; text-align: center; }
+        .section-header h2 { font-size: 2rem; margin-bottom: 10px; }
+        .divider { width: 60px; height: 4px; background: var(--accent-blue); margin: 0 auto; }
+
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        
+        .news-card {
+            background: var(--bg-card); border-radius: 12px; overflow: hidden;
+            transition: var(--transition); border: 1px solid #333;
+        }
+        .news-card:hover { transform: translateY(-5px); border-color: var(--accent-blue); }
+        .news-img { height: 200px; overflow: hidden; }
+        .news-info { padding: 20px; }
+        .category {
+            color: var(--accent-blue); font-size: 0.8rem; font-weight: 700;
+            text-transform: uppercase; display: block; margin-bottom: 10px;
+        }
+        .news-info h3 { font-size: 1.1rem; margin-bottom: 15px; line-height: 1.4; }
+        .read-more { font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+        .read-more i { font-size: 0.8rem; transition: transform 0.3s; }
+        .read-more:hover i { transform: translateX(5px); }
+
+        /* --- TRENDING & ABOUT --- */
+        .trending-list { display: flex; flex-direction: column; gap: 20px; max-width: 800px; margin: 0 auto; }
+        .trend-item { display: flex; align-items: baseline; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #333; }
+        .trend-cat { color: var(--text-muted); font-size: 0.85rem; min-width: 80px; text-transform: uppercase; }
+        .trend-item h4 { font-size: 1.2rem; font-weight: 500; }
+
+        .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; align-items: center; }
+        .about-text h2 { font-size: 2.2rem; margin-bottom: 20px; }
+        .about-text p { color: var(--text-muted); margin-bottom: 20px; }
+        .btn-primary {
+            display: inline-block; background: transparent; border: 2px solid var(--accent-blue);
+            color: var(--accent-blue); padding: 10px 25px; border-radius: 50px;
+            font-weight: 600; margin-top: 10px;
+        }
+        .btn-primary:hover { background: var(--accent-blue); color: white; }
+        
+        .categories-box { background: var(--bg-card); padding: 30px; border-radius: 12px; border: 1px solid #333; }
+        .cat-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        .cat-tag { background: #333; padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; }
+        .cat-tag:hover { background: var(--accent-blue); color: white; }
+
+        /* --- FOOTER --- */
+        .site-footer { background: #050505; padding: 60px 0 20px; border-top: 1px solid #222; }
+        .newsletter-box { text-align: center; max-width: 600px; margin: 0 auto 50px; }
+        .newsletter-form { display: flex; gap: 10px; margin-top: 20px; }
+        .newsletter-form input {
+            flex: 1; padding: 12px 20px; border-radius: 50px; border: 1px solid #333;
+            background: #1a1a1a; color: white; outline: none;
+        }
+        .newsletter-form button {
+            background: var(--accent-blue); color: white; border: none;
+            padding: 0 25px; border-radius: 50px; cursor: pointer; font-weight: 600;
+        }
+        .footer-bottom { text-align: center; border-top: 1px solid #222; padding-top: 20px; }
+        .social-links { margin-bottom: 15px; }
+        .social-links a { color: var(--text-muted); margin: 0 10px; font-size: 1.2rem; }
+        .social-links a:hover { color: var(--accent-blue); }
+        .copyright { color: #555; font-size: 0.85rem; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .nav-links, .btn-subscribe { display: none; }
+            .hamburger { display: block; }
+            .hero-slider { height: 60vh; min-height: 400px; }
+            .slide-content { bottom: 10%; left: 5%; right: 5%; }
+            .slide-content h1 { font-size: 1.8rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; }
+        }
+    </style>
 </head>
 <body>
 
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
-            <a href="index.html" class="logo">BLACKXCELLENCEE<span>.</span></a>
+            <a href="#" class="logo">BLACKXCELLENCEE<span>.</span></a>
             
             <ul class="nav-links">
                 <li><a href="#music">Music</a></li>
@@ -48,7 +238,7 @@
         <a href="#contact">Contact</a>
     </div>
 
-       <!-- HERO SLIDER SECTION -->
+    <!-- Hero Slider Section -->
     <header class="hero-slider">
         <div class="slider-container">
             
@@ -56,7 +246,7 @@
             <div class="slide active">
                 <img src="https://res.cloudinary.com/dzosy1sic/image/upload/v1797528845/IMG_3681_tqwmjo.jpg" alt="Loud Urban Choir">
                 <div class="slide-content">
-                    <span class="tag tag-music">Music</span>
+                    <span class="tag-music" style="background:#9b59b6; padding:4px 10px; border-radius:4px; font-size:0.8rem; font-weight:bold;">Music</span>
                     <h1><a href="loud-choir.html">Loud Urban Choir Denies Involvement in ‘Sing With Loud 2.0’ Concerts</a></h1>
                     <p>The choir firmly denies any involvement in the events and disowns an associated Talentville Africa programme.</p>
                     <a href="loud-choir.html" class="btn-primary">Read Full Story</a>
@@ -67,7 +257,7 @@
             <div class="slide">
                 <img src="https://blackxcellencee.com/wp-content/uploads/2025/07/b29fa8c5-bd46-4885-b3f4-bd4db595cfe3-e1753389378425.jpeg" alt="Mariam Mola Business Empire">
                 <div class="slide-content">
-                    <span class="tag tag-business">Business</span>
+                    <span class="tag-business" style="background:#e67e22; padding:4px 10px; border-radius:4px; font-size:0.8rem; font-weight:bold;">Business</span>
                     <h1><a href="#">Redemption and Rise: Mariam Mola Builds a £20M Business Empire After Prison</a></h1>
                     <p>An inspiring journey of resilience and entrepreneurial success in the modern African business landscape.</p>
                     <a href="#" class="btn-primary">Read Full Story</a>
@@ -209,6 +399,73 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        // --- Slider Logic ---
+        let slideIndex = 1;
+        let slideInterval;
+
+        showSlides(slideIndex);
+        startAutoSlide();
+
+        function changeSlide(n) {
+            showSlides(slideIndex += n);
+            resetAutoSlide();
+        }
+
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+            resetAutoSlide();
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("slide");
+            let dots = document.getElementsByClassName("dot");
+            
+            if (n > slides.length) {slideIndex = 1}    
+            if (n < 1) {slideIndex = slides.length}
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].classList.remove("active");
+            }
+            
+            for (i = 0; i < dots.length; i++) {
+                dots[i].classList.remove("active");
+            }
+            
+            slides[slideIndex-1].classList.add("active");
+            dots[slideIndex-1].classList.add("active");
+        }
+
+        function startAutoSlide() {
+            slideInterval = setInterval(() => {
+                changeSlide(1);
+            }, 5000);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(slideInterval);
+            startAutoSlide();
+        }
+
+        // --- Mobile Menu Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.querySelector('.hamburger');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const closeMenu = document.querySelector('.close-menu');
+            const menuLinks = document.querySelectorAll('.mobile-menu a');
+
+            function toggleMenu() {
+                mobileMenu.classList.toggle('active');
+            }
+
+            hamburger.addEventListener('click', toggleMenu);
+            closeMenu.addEventListener('click', toggleMenu);
+
+            menuLinks.forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+        });
+    </script>
 </body>
 </html>
