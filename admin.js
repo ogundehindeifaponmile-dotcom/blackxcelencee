@@ -1,6 +1,6 @@
 // 1. Initialize Supabase
-const SUPABASE_URL = 'YOUR_SUPABASE_URL_HERE';
-const SUPABASE_KEY = 'YOUR_SUPABASE_ANON_KEY_HERE';
+const SUPABASE_URL = 'https://hpggjfdvepzqvptfjntt.supabase.co';
+const SUPABASE_KEY = 'PASTE_YOUR_sb_publishable_KEY_HERE'; // Paste your key here
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // 2. Navigation Logic
@@ -30,10 +30,10 @@ document.getElementById('upload-form').addEventListener('submit', async (e) => {
     statusMsg.style.color = "blue";
 
     try {
-        // Upload Image
+        // Upload Image to Storage Bucket
         const fileName = `${Date.now()}_${imageFile.name}`;
         const { data: imageData, error: uploadError } = await supabase.storage
-            .from('blog-images')
+            .from('blog-images') // Make sure this bucket exists in Supabase Storage
             .upload(fileName, imageFile);
         
         if (uploadError) throw uploadError;
@@ -42,15 +42,15 @@ document.getElementById('upload-form').addEventListener('submit', async (e) => {
         const { data: urlData } = supabase.storage.from('blog-images').getPublicUrl(fileName);
         const imageUrl = urlData.publicUrl;
 
-        // Insert into Database
+        // Insert into Database Table
         const { error: dbError } = await supabase
-            .from('articles')
+            .from('articles') // Make sure this table exists in Supabase Table Editor
             .insert([{ 
                 title: title, 
                 category: category, 
                 content: content, 
                 image_url: imageUrl,
-                views: 0, // Start with 0 views
+                views: 0, 
                 created_at: new Date()
             }]);
 
