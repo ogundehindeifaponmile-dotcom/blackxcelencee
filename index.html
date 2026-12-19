@@ -4,203 +4,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blackxcellencee | Best Blog In Africa</title>
-    <meta name="description" content="BLACKXCELLENCEE brings you fresh stories and real takes on music, politics, culture, and lifestyle.">
-    
-    <!-- Google Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 
     <style>
-        /* --- GLOBAL VARIABLES & RESET --- */
-        :root {
-            --bg-dark: #121212;
-            --bg-card: #1e1e1e;
-            --text-main: #ffffff;
-            --text-muted: #b0b0b0;
-            --accent-blue: #0085FF;
-            --accent-hover: #006bcf;
-            --font-main: 'Poppins', sans-serif;
-            --transition: all 0.3s ease;
-        }
-
+        /* --- GLOBAL STYLES --- */
+        :root { --bg-dark: #121212; --bg-card: #1e1e1e; --text-main: #ffffff; --accent-blue: #0085FF; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: var(--font-main);
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        a { text-decoration: none; color: inherit; transition: var(--transition); }
-        ul { list-style: none; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
         img { width: 100%; display: block; object-fit: cover; }
-
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        .section-padding { padding: 60px 0; }
-        .bg-darker { background-color: #0a0a0a; }
-
+        
         /* --- NAVIGATION --- */
-        .navbar {
-            background: rgba(18, 18, 18, 0.95);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid #333;
-            padding: 15px 0;
-        }
-
+        .navbar { background: rgba(18,18,18,0.95); position: sticky; top: 0; z-index: 1000; padding: 15px 0; border-bottom: 1px solid #333; }
         .nav-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: -1px; }
+        .logo { font-size: 1.5rem; font-weight: 700; }
         .logo span { color: var(--accent-blue); }
-
-        .nav-links { display: flex; gap: 30px; }
-        .nav-links a { font-weight: 500; font-size: 0.95rem; color: var(--text-muted); }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { color: #b0b0b0; }
         .nav-links a:hover { color: var(--accent-blue); }
 
-        .nav-actions { display: flex; align-items: center; gap: 20px; }
-        .search-btn { background: none; border: none; color: white; cursor: pointer; font-size: 1.1rem; }
-        .btn-subscribe {
-            background: var(--accent-blue);
-            color: white;
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-        .btn-subscribe:hover { background: var(--accent-hover); transform: translateY(-2px); }
-        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; }
-
-        /* Mobile Menu */
-        .mobile-menu {
-            position: fixed; top: 0; right: -100%; width: 250px; height: 100vh;
-            background: #1a1a1a; z-index: 2000; padding: 60px 30px;
-            transition: 0.4s ease; display: flex; flex-direction: column; gap: 20px;
-        }
-        .mobile-menu.active { right: 0; }
-        .close-menu { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; cursor: pointer; }
-
         /* --- HERO SLIDER --- */
-        .hero-slider {
-            position: relative; width: 100%; height: 85vh; min-height: 500px;
-            overflow: hidden; background: #000;
-        }
-        .slider-container { position: relative; width: 100%; height: 100%; }
-        
-        .slide {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            opacity: 0; transition: opacity 0.8s ease-in-out; z-index: 1;
-        }
+        .hero-slider { position: relative; height: 80vh; min-height: 500px; overflow: hidden; background: #000; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s; z-index: 1; }
         .slide.active { opacity: 1; z-index: 2; }
-        
-        .slide img {
-            width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
-            filter: brightness(0.7);
-        }
-
-        .slide-content {
-            position: absolute; bottom: 15%; left: 5%; max-width: 600px;
-            z-index: 3; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-        }
-        .slide-content h1 { font-size: 2.5rem; line-height: 1.2; margin: 10px 0; font-weight: 700; }
-        .slide-content p { font-size: 1.1rem; margin-bottom: 25px; color: #f0f0f0; }
-
-        .prev-btn, .next-btn {
-            position: absolute; top: 50%; transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid rgba(255,255,255,0.3);
-            padding: 12px; cursor: pointer; font-size: 1.2rem; z-index: 10;
-            border-radius: 50%; width: 45px; height: 45px;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .prev-btn { left: 20px; } .next-btn { right: 20px; }
-        .prev-btn:hover, .next-btn:hover { background: var(--accent-blue); border-color: var(--accent-blue); }
-
-        .slider-dots {
-            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-            z-index: 10; display: flex; gap: 10px;
-        }
-        .dot {
-            height: 10px; width: 10px; background-color: rgba(255,255,255,0.4);
-            border-radius: 50%; cursor: pointer; transition: 0.3s;
-        }
-        .dot.active, .dot:hover { background-color: var(--accent-blue); transform: scale(1.2); }
-
-        /* --- LATEST NEWS GRID --- */
-        .section-header { margin-bottom: 40px; text-align: center; }
-        .section-header h2 { font-size: 2rem; margin-bottom: 10px; }
-        .divider { width: 60px; height: 4px; background: var(--accent-blue); margin: 0 auto; }
-
-        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        
-        .news-card {
-            background: var(--bg-card); border-radius: 12px; overflow: hidden;
-            transition: var(--transition); border: 1px solid #333;
-        }
-        .news-card:hover { transform: translateY(-5px); border-color: var(--accent-blue); }
-        .news-img { height: 200px; overflow: hidden; }
-        .news-info { padding: 20px; }
-        .category {
-            color: var(--accent-blue); font-size: 0.8rem; font-weight: 700;
-            text-transform: uppercase; display: block; margin-bottom: 10px;
-        }
-        .news-info h3 { font-size: 1.1rem; margin-bottom: 15px; line-height: 1.4; }
-        .read-more { font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 5px; }
-        .read-more i { font-size: 0.8rem; transition: transform 0.3s; }
-        .read-more:hover i { transform: translateX(5px); }
-
-        /* --- TRENDING & ABOUT --- */
-        .trending-list { display: flex; flex-direction: column; gap: 20px; max-width: 800px; margin: 0 auto; }
-        .trend-item { display: flex; align-items: baseline; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #333; }
-        .trend-cat { color: var(--text-muted); font-size: 0.85rem; min-width: 80px; text-transform: uppercase; }
-        .trend-item h4 { font-size: 1.2rem; font-weight: 500; }
-
-        .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; align-items: center; }
-        .about-text h2 { font-size: 2.2rem; margin-bottom: 20px; }
-        .about-text p { color: var(--text-muted); margin-bottom: 20px; }
-        .btn-primary {
-            display: inline-block; background: transparent; border: 2px solid var(--accent-blue);
-            color: var(--accent-blue); padding: 10px 25px; border-radius: 50px;
-            font-weight: 600; margin-top: 10px;
-        }
+        .slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: brightness(0.6); }
+        .slide-content { position: absolute; bottom: 15%; left: 5%; max-width: 600px; z-index: 3; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+        .slide-content h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .btn-primary { display: inline-block; background: transparent; border: 2px solid var(--accent-blue); color: var(--accent-blue); padding: 10px 25px; border-radius: 50px; font-weight: 600; margin-top: 10px; }
         .btn-primary:hover { background: var(--accent-blue); color: white; }
+
+        /* --- NEWS GRID --- */
+        .section-padding { padding: 60px 0; }
+        .section-header { text-align: center; margin-bottom: 40px; }
+        .divider { width: 60px; height: 4px; background: var(--accent-blue); margin: 10px auto; }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .news-card { background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid #333; transition: 0.3s; cursor: pointer; }
+        .news-card:hover { transform: translateY(-5px); border-color: var(--accent-blue); }
+        .news-img { height: 200px; }
+        .news-info { padding: 20px; }
+        .category { color: var(--accent-blue); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+        .news-info h3 { font-size: 1.1rem; margin: 10px 0; }
         
-        .categories-box { background: var(--bg-card); padding: 30px; border-radius: 12px; border: 1px solid #333; }
-        .cat-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-        .cat-tag { background: #333; padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; }
-        .cat-tag:hover { background: var(--accent-blue); color: white; }
+        /* --- SINGLE POST VIEW (Hidden by default) --- */
+        #single-post-view { display: none; padding-top: 40px; }
+        .post-header h1 { font-size: 2.5rem; margin-bottom: 20px; }
+        .featured-image { width: 100%; height: auto; border-radius: 12px; margin-bottom: 30px; }
+        .post-content p { margin-bottom: 20px; font-size: 1.1rem; color: #e0e0e0; }
+        .back-btn { cursor: pointer; color: #aaa; margin-bottom: 20px; display: inline-block; }
+        .back-btn:hover { color: var(--accent-blue); }
 
-        /* --- FOOTER --- */
-        .site-footer { background: #050505; padding: 60px 0 20px; border-top: 1px solid #222; }
-        .newsletter-box { text-align: center; max-width: 600px; margin: 0 auto 50px; }
-        .newsletter-form { display: flex; gap: 10px; margin-top: 20px; }
-        .newsletter-form input {
-            flex: 1; padding: 12px 20px; border-radius: 50px; border: 1px solid #333;
-            background: #1a1a1a; color: white; outline: none;
-        }
-        .newsletter-form button {
-            background: var(--accent-blue); color: white; border: none;
-            padding: 0 25px; border-radius: 50px; cursor: pointer; font-weight: 600;
-        }
-        .footer-bottom { text-align: center; border-top: 1px solid #222; padding-top: 20px; }
-        .social-links { margin-bottom: 15px; }
-        .social-links a { color: var(--text-muted); margin: 0 10px; font-size: 1.2rem; }
-        .social-links a:hover { color: var(--accent-blue); }
-        .copyright { color: #555; font-size: 0.85rem; }
-
-        /* --- RESPONSIVE --- */
-        @media (max-width: 900px) {
-            .nav-links, .btn-subscribe { display: none; }
-            .hamburger { display: block; }
-            .hero-slider { height: 60vh; min-height: 400px; }
-            .slide-content { bottom: 10%; left: 5%; right: 5%; }
-            .slide-content h1 { font-size: 1.8rem; }
-            .about-grid { grid-template-columns: 1fr; }
-            .newsletter-form { flex-direction: column; }
-        }
+        /* Loading State */
+        .loading { text-align: center; padding: 50px; color: #666; }
     </style>
 </head>
 <body>
@@ -208,264 +67,162 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
-            <a href="#" class="logo">BLACKXCELLENCEE<span>.</span></a>
-            
+            <a href="#" onclick="showHome()" class="logo">BLACKXCELLENCEE<span>.</span></a>
             <ul class="nav-links">
-                <li><a href="#music">Music</a></li>
-                <li><a href="#politics">Politics</a></li>
-                <li><a href="#culture">Culture</a></li>
-                <li><a href="#lifestyle">Lifestyle</a></li>
+                <li><a href="#">Music</a></li>
+                <li><a href="#">Politics</a></li>
+                <li><a href="#">Culture</a></li>
             </ul>
-
-            <div class="nav-actions">
-                <button class="search-btn"><i class="fas fa-search"></i></button>
-                <a href="#subscribe" class="btn-subscribe">Subscribe</a>
-                <div class="hamburger">
-                    <i class="fas fa-bars"></i>
-                </div>
-            </div>
         </div>
     </nav>
 
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu">
-        <span class="close-menu"><i class="fas fa-times"></i></span>
-        <a href="#music">Music</a>
-        <a href="#politics">Politics</a>
-        <a href="#culture">Culture</a>
-        <a href="#lifestyle">Lifestyle</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+    <!-- MAIN HOME VIEW -->
+    <div id="home-view">
+        <!-- Hero Slider (Populated by JS) -->
+        <header class="hero-slider" id="hero-slider-container">
+            <div class="loading">Loading Featured Stories...</div>
+        </header>
+
+        <!-- Latest News (Populated by JS) -->
+        <section class="latest-news section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Latest News</h2>
+                    <div class="divider"></div>
+                </div>
+                <div class="news-grid" id="news-grid-container">
+                    <div class="loading">Loading Articles...</div>
+                </div>
+            </div>
+        </section>
     </div>
 
-    <!-- Hero Slider Section -->
-    <header class="hero-slider">
-        <div class="slider-container">
-            
-            <!-- Slide 1: Loud Urban Choir -->
-            <div class="slide active">
-                <img src="https://res.cloudinary.com/dzosy1sic/image/upload/v1797528845/IMG_3681_tqwmjo.jpg" alt="Loud Urban Choir">
-                <div class="slide-content">
-                    <span class="tag-music" style="background:#9b59b6; padding:4px 10px; border-radius:4px; font-size:0.8rem; font-weight:bold;">Music</span>
-                    <h1><a href="loud-choir.html">Loud Urban Choir Denies Involvement in ‘Sing With Loud 2.0’ Concerts</a></h1>
-                    <p>The choir firmly denies any involvement in the events and disowns an associated Talentville Africa programme.</p>
-                    <a href="loud-choir.html" class="btn-primary">Read Full Story</a>
-                </div>
-            </div>
+    <!-- SINGLE ARTICLE VIEW -->
+    <div id="single-post-view" class="container">
+        <span class="back-btn" onclick="showHome()"><i class="fas fa-arrow-left"></i> Back to Home</span>
+        <article id="post-detail-content">
+            <!-- Content injected here -->
+        </article>
+    </div>
 
-            <!-- Slide 2: Mariam Mola -->
-            <div class="slide">
-                <img src="https://blackxcellencee.com/wp-content/uploads/2025/07/b29fa8c5-bd46-4885-b3f4-bd4db595cfe3-e1753389378425.jpeg" alt="Mariam Mola Business Empire">
-                <div class="slide-content">
-                    <span class="tag-business" style="background:#e67e22; padding:4px 10px; border-radius:4px; font-size:0.8rem; font-weight:bold;">Business</span>
-                    <h1><a href="#">Redemption and Rise: Mariam Mola Builds a £20M Business Empire After Prison</a></h1>
-                    <p>An inspiring journey of resilience and entrepreneurial success in the modern African business landscape.</p>
-                    <a href="#" class="btn-primary">Read Full Story</a>
-                </div>
-            </div>
-
-            <!-- Slider Controls -->
-            <button class="prev-btn" onclick="changeSlide(-1)">&#10094;</button>
-            <button class="next-btn" onclick="changeSlide(1)">&#10095;</button>
-            
-            <!-- Dots Indicator -->
-            <div class="slider-dots">
-                <span class="dot active" onclick="currentSlide(1)"></span>
-                <span class="dot" onclick="currentSlide(2)"></span>
-            </div>
-        </div>
-    </header>
-
-    <!-- Latest News Section -->
-    <section class="latest-news section-padding">
-        <div class="container">
-            <div class="section-header">
-                <h2>Latest News</h2>
-                <div class="divider"></div>
-            </div>
-
-            <div class="news-grid">
-                
-                <!-- Article 1 -->
-                <article class="news-card">
-                    <div class="news-img">
-                        <img src="https://blackxcellencee.com/wp-content/uploads/2026/03/img_4455-170x300.jpg" alt="Trump">
-                    </div>
-                    <div class="news-info">
-                        <span class="category">Politics</span>
-                        <h3><a href="#">Trump Responds to Reports of Khamenei’s Death, Signals Continued Military Action</a></h3>
-                        <a href="#" class="read-more">Read Story <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <!-- Article 2 -->
-                <article class="news-card">
-                    <div class="news-img">
-                        <img src="https://blackxcellencee.com/wp-content/uploads/2026/03/img_4453-222x300.jpg" alt="Iran">
-                    </div>
-                    <div class="news-info">
-                        <span class="category">Politics</span>
-                        <h3><a href="#">Unconfirmed Reports Suggest Death of Iran’s Supreme Leader After Airstrike</a></h3>
-                        <a href="#" class="read-more">Read Story <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <!-- Article 3 -->
-                <article class="news-card">
-                    <div class="news-img">
-                        <img src="https://blackxcellencee.com/wp-content/uploads/2026/03/img_4452-172x300.jpg" alt="Kamala">
-                    </div>
-                    <div class="news-info">
-                        <span class="category">Politics</span>
-                        <h3><a href="#">Kamala Harris Criticizes Trump Over Escalating Iran Conflict</a></h3>
-                        <a href="#" class="read-more">Read Story <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Popular Search / Trending -->
-    <section class="trending section-padding bg-darker">
-        <div class="container">
-            <div class="section-header">
-                <h2>Trending Now</h2>
-                <div class="divider"></div>
-            </div>
-            
-            <div class="trending-list">
-                <div class="trend-item">
-                    <span class="trend-cat">Politics</span>
-                    <h4><a href="#">Gen Z Voters Reshape Nigerian Politics From Young Nigerians</a></h4>
-                </div>
-                <div class="trend-item">
-                    <span class="trend-cat">Music</span>
-                    <h4><a href="#">Burna Boy’s Global Reign: From Lagos to London, He’s Unstoppable</a></h4>
-                </div>
-                <div class="trend-item">
-                    <span class="trend-cat">Culture</span>
-                    <h4><a href="#">African Street Fashion Hits Paris Runways</a></h4>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About & Categories -->
-    <section class="about-section section-padding" id="about">
-        <div class="container about-grid">
-            <div class="about-text">
-                <h2>About Blackxcellencee</h2>
-                <p>BLACKXCELLENCEE is your go-to destination for everything <strong>Music, Politics, Culture</strong>, and <strong>Lifestyle</strong>. We bring you the trending stories, bold opinions, and authentic conversations that reflect the voice and heartbeat of today’s generation.</p>
-                <p>We believe content should do more than just fill space — it should spark thought, start conversations, and build community.</p>
-                <a href="#" class="btn-primary">Collaborate with us</a>
-            </div>
-            <div class="categories-box">
-                <h3>Explore Categories</h3>
-                <div class="cat-tags">
-                    <a href="#" class="cat-tag">Music</a>
-                    <a href="#" class="cat-tag">Politics</a>
-                    <a href="#" class="cat-tag">Culture</a>
-                    <a href="#" class="cat-tag">Lifestyle</a>
-                    <a href="#" class="cat-tag">Tech</a>
-                    <a href="#" class="cat-tag">Sports</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Newsletter Footer -->
-    <footer class="site-footer" id="subscribe">
-        <div class="container footer-content">
-            <div class="newsletter-box">
-                <h3>Join Our Newsletter</h3>
-                <p>Never miss a story. Subscribe to get the latest updates straight to your inbox.</p>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Enter your email address" required>
-                    <button type="submit">Subscribe</button>
-                </form>
-            </div>
-
-            <div class="footer-bottom">
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
-                    <a href="#"><i class="fab fa-tiktok"></i></a>
-                </div>
-                <p class="copyright">Copyright &copy; 2026 Blackxcellencee | Powered by GitHub Pages</p>
-            </div>
-        </div>
+    <footer style="text-align: center; padding: 20px; border-top: 1px solid #333; margin-top: 50px;">
+        <p>Copyright &copy; 2026 Blackxcellencee</p>
     </footer>
 
     <script>
-        // --- Slider Logic ---
-        let slideIndex = 1;
-        let slideInterval;
+        // --- SUPABASE CONFIG ---
+        const SUPABASE_URL = 'https://hpggjfdvepzqvptfjntt.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_WvOeTZLzcRBX8bPpcCgg7w_4zIaoKSI';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        showSlides(slideIndex);
-        startAutoSlide();
+        // --- FETCH & RENDER DATA ---
+        async function loadSiteData() {
+            try {
+                // Fetch all articles, ordered by newest
+                const { data: articles, error } = await supabase
+                    .from('articles')
+                    .select('*')
+                    .order('created_at', { ascending: false });
 
-        function changeSlide(n) {
-            showSlides(slideIndex += n);
-            resetAutoSlide();
-        }
+                if (error) throw error;
 
-        function currentSlide(n) {
-            showSlides(slideIndex = n);
-            resetAutoSlide();
-        }
-
-        function showSlides(n) {
-            let i;
-            let slides = document.getElementsByClassName("slide");
-            let dots = document.getElementsByClassName("dot");
-            
-            if (n > slides.length) {slideIndex = 1}    
-            if (n < 1) {slideIndex = slides.length}
-            
-            for (i = 0; i < slides.length; i++) {
-                slides[i].classList.remove("active");
+                if (articles && articles.length > 0) {
+                    renderHero(articles.slice(0, 2)); // Top 2 for slider
+                    renderGrid(articles); // All for grid
+                } else {
+                    document.getElementById('hero-slider-container').innerHTML = '<div class="loading">No articles found. Please upload from Admin.</div>';
+                    document.getElementById('news-grid-container').innerHTML = '';
+                }
+            } catch (err) {
+                console.error("Error loading site:", err);
             }
-            
-            for (i = 0; i < dots.length; i++) {
-                dots[i].classList.remove("active");
-            }
-            
-            slides[slideIndex-1].classList.add("active");
-            dots[slideIndex-1].classList.add("active");
         }
 
-        function startAutoSlide() {
-            slideInterval = setInterval(() => {
-                changeSlide(1);
+        function renderHero(topArticles) {
+            const container = document.getElementById('hero-slider-container');
+            let html = '';
+            
+            topArticles.forEach((article, index) => {
+                const activeClass = index === 0 ? 'active' : '';
+                html += `
+                    <div class="slide ${activeClass}">
+                        <img src="${article.image_url}" alt="${article.title}">
+                        <div class="slide-content">
+                            <span style="background:#0085FF; padding:4px 10px; border-radius:4px; font-size:0.8rem;">${article.category}</span>
+                            <h1>${article.title}</h1>
+                            <button class="btn-primary" onclick="openArticle(${article.id})">Read Full Story</button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            startSlider();
+        }
+
+        function renderGrid(articles) {
+            const container = document.getElementById('news-grid-container');
+            let html = '';
+            
+            articles.forEach(article => {
+                html += `
+                    <article class="news-card" onclick="openArticle(${article.id})">
+                        <div class="news-img">
+                            <img src="${article.image_url}" alt="${article.title}">
+                        </div>
+                        <div class="news-info">
+                            <span class="category">${article.category}</span>
+                            <h3>${article.title}</h3>
+                        </div>
+                    </article>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // --- NAVIGATION LOGIC ---
+        function showHome() {
+            document.getElementById('home-view').style.display = 'block';
+            document.getElementById('single-post-view').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+
+        async function openArticle(id) {
+            // Fetch specific article details
+            const { data: article, error } = await supabase.from('articles').select('*').eq('id', id).single();
+            
+            if (article) {
+                const detailContainer = document.getElementById('post-detail-content');
+                detailContainer.innerHTML = `
+                    <header class="post-header">
+                        <span class="category">${article.category} • ${new Date(article.created_at).toLocaleDateString()}</span>
+                        <h1>${article.title}</h1>
+                    </header>
+                    <img src="${article.image_url}" class="featured-image">
+                    <div class="post-content">
+                        ${article.content.replace(/\n/g, '<br>')}
+                    </div>
+                `;
+                
+                document.getElementById('home-view').style.display = 'none';
+                document.getElementById('single-post-view').style.display = 'block';
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // --- SLIDER ANIMATION ---
+        function startSlider() {
+            let slides = document.querySelectorAll('.slide');
+            if(slides.length === 0) return;
+            let current = 0;
+            setInterval(() => {
+                slides[current].classList.remove('active');
+                current = (current + 1) % slides.length;
+                slides[current].classList.add('active');
             }, 5000);
         }
 
-        function resetAutoSlide() {
-            clearInterval(slideInterval);
-            startAutoSlide();
-        }
-
-        // --- Mobile Menu Logic ---
-        document.addEventListener('DOMContentLoaded', () => {
-            const hamburger = document.querySelector('.hamburger');
-            const mobileMenu = document.querySelector('.mobile-menu');
-            const closeMenu = document.querySelector('.close-menu');
-            const menuLinks = document.querySelectorAll('.mobile-menu a');
-
-            function toggleMenu() {
-                mobileMenu.classList.toggle('active');
-            }
-
-            hamburger.addEventListener('click', toggleMenu);
-            closeMenu.addEventListener('click', toggleMenu);
-
-            menuLinks.forEach(link => {
-                link.addEventListener('click', toggleMenu);
-            });
-        });
+        // Initialize
+        loadSiteData();
     </script>
 </body>
 </html>
