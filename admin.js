@@ -1,6 +1,6 @@
 // 1. Initialize Supabase
 const SUPABASE_URL = 'https://hpggjfdvepzqvptfjntt.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_WvOeTZLzcRBX8bPpcCgg7w_4zIaoKSI'; // Paste your key here
+const SUPABASE_KEY = 'sb_publishable_WvOeTZLzcRBX8bPpcCgg7w_4zIaoKSI'; // Your Publishable Key
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // 2. Navigation Logic
@@ -16,7 +16,7 @@ function showSection(sectionId) {
     if(sectionId === 'articles') loadAllArticles();
 }
 
-// 3. Handle Article Upload
+// 3. Handle Article Upload with Progress Feedback
 document.getElementById('upload-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     
@@ -25,15 +25,24 @@ document.getElementById('upload-form').addEventListener('submit', async (e) => {
     const content = document.getElementById('article-content').value;
     const imageFile = document.getElementById('article-image').files[0];
     const statusMsg = document.getElementById('upload-status');
+    const btn = document.querySelector('.btn-publish');
 
-    statusMsg.textContent = "Uploading image...";
-    statusMsg.style.color = "blue";
+    if (!imageFile) {
+        statusMsg.textContent = "Please select an image.";
+        statusMsg.style.color = "red";
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Uploading...";
+    statusMsg.textContent = "Processing image...";
+    statusMsg.style.color = "#0085FF";
 
     try {
-        // Upload Image to Storage Bucket
-        const fileName = `${Date.now()}_${imageFile.name}`;
+        // Upload Image
+        const fileName = `${Date.now()}_${imageFile.name.replace(/\s/g, '_')}`;
         const { data: imageData, error: uploadError } = await supabase.storage
-            .from('blog-images') // Make sure this bucket exists in Supabase Storage
+            .from('blog-images')
             .upload(fileName, imageFile);
         
         if (uploadError) throw uploadError;
@@ -42,9 +51,9 @@ document.getElementById('upload-form').addEventListener('submit', async (e) => {
         const { data: urlData } = supabase.storage.from('blog-images').getPublicUrl(fileName);
         const imageUrl = urlData.publicUrl;
 
-        // Insert into Database Table
+        // Insert into Database
         const { error: dbError } = await supabase
-            .from('articles') // Make sure this table exists in Supabase Table Editor
+            .from('articles')
             .insert([{ 
                 title: title, 
                 category: category, 
@@ -64,30 +73,48 @@ document.getElementById('upload-form').addEventListener('submit', async (e) => {
         console.error(err);
         statusMsg.textContent = "Error: " + err.message;
         statusMsg.style.color = "red";
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "Publish Article";
     }
 });
 
-// 4. Load Analytics (Most/Least Viewed)
+// 4. Advanced Analytics Loader
 async function loadAnalytics() {
+    // Fetch all articles for calculation
+    const { data: allArticles, error } = await supabase.from('articles').select('*');
+    
+    if (error) {
+        console.error("Analytics Error:", error);
+        return;
+    }
+
     // Total Views
-    const { data: allArticles } = await supabase.from('articles').select('views');
     const totalViews = allArticles.reduce((acc, curr) => acc + (curr.views || 0), 0);
     document.getElementById('total-views').textContent = totalViews.toLocaleString();
     document.getElementById('total-articles').textContent = allArticles.length;
 
+    // Top Category Calculation
+    const categories = {};
+    allArticles.forEach(article => {
+        categories[article.category] = (categories[article.category] || 0) + 1;
+    });
+    const topCat = Object.keys(categories).reduce((a, b) => categories[a] > categories[b] ? a : b, '-');
+    document.getElementById('top-category').textContent = topCat;
+
     // Most Viewed (Top 5)
-    const { data: mostViewed } = await supabase.from('articles').select('title, views').order('views', { ascending: false }).limit(5);
+    const sortedByViews = [...allArticles].sort((a, b) => b.views - a.views).slice(0, 5);
     const mostTable = document.querySelector('#most-viewed-table tbody');
     mostTable.innerHTML = '';
-    mostViewed.forEach(article => {
+    sortedByViews.forEach(article => {
         mostTable.innerHTML += `<tr><td>${article.title}</td><td>${article.views}</td></tr>`;
     });
 
     // Least Viewed (Bottom 5)
-    const { data: leastViewed } = await supabase.from('articles').select('title, views').order('views', { ascending: true }).limit(5);
+    const sortedByLow = [...allArticles].sort((a, b) => a.views - b.views).slice(0, 5);
     const leastTable = document.querySelector('#least-viewed-table tbody');
     leastTable.innerHTML = '';
-    leastViewed.forEach(article => {
+    sortedByLow.forEach(article => {
         leastTable.innerHTML += `<tr><td>${article.title}</td><td>${article.views}</td></tr>`;
     });
 }
@@ -97,6 +124,11 @@ async function loadAllArticles() {
     const { data } = await supabase.from('articles').select('*').order('created_at', { ascending: false });
     const tbody = document.querySelector('#all-articles-table tbody');
     tbody.innerHTML = '';
+
+    if (!data || data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5">No articles found.</td></tr>';
+        return;
+    }
 
     data.forEach(post => {
         const row = `
@@ -114,9 +146,14 @@ async function loadAllArticles() {
 
 // 6. Delete Article
 async function deleteArticle(id) {
-    if(!confirm("Are you sure you want to delete this article?")) return;
+    if(!confirm("Are you sure you want to permanently delete this article?")) return;
     const { error } = await supabase.from('articles').delete().eq('id', id);
-    if (!error) loadAllArticles();
+    if (!error) {
+        loadAllArticles();
+        loadAnalytics(); // Refresh stats
+    } else {
+        alert("Failed to delete: " + error.message);
+    }
 }
 
 // Initial Load
