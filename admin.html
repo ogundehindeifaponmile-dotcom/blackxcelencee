@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="admin-style.css">
     <!-- Supabase JS -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-    <!-- Icons -->
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="admin-body">
@@ -60,14 +60,14 @@
 
                 <div class="analytics-tables">
                     <div class="table-box">
-                        <h3>🔥 Most Viewed Articles</h3>
+                        <h3><i class="fas fa-fire" style="color: orange;"></i> Most Viewed Articles</h3>
                         <table id="most-viewed-table">
                             <thead><tr><th>Title</th><th>Views</th></tr></thead>
                             <tbody><!-- Loaded via JS --></tbody>
                         </table>
                     </div>
                     <div class="table-box">
-                        <h3>❄️ Least Read Articles</h3>
+                        <h3><i class="fas fa-snowflake" style="color: #0085FF;"></i> Least Read Articles</h3>
                         <table id="least-viewed-table">
                             <thead><tr><th>Title</th><th>Views</th></tr></thead>
                             <tbody><!-- Loaded via JS --></tbody>
@@ -110,7 +110,7 @@
                     </div>
 
                     <button type="submit" class="btn-publish">Publish Article</button>
-                    <p id="upload-status"></p>
+                    <p id="upload-status" style="margin-top: 15px; font-weight: 600;"></p>
                 </form>
             </section>
 
