@@ -20,10 +20,10 @@
                 <h2>BLACKX<span>.</span> ADMIN</h2>
             </div>
             <nav>
+                <!-- These onclick events trigger the JavaScript function -->
                 <a href="#" class="active" onclick="showSection('dashboard')"><i class="fas fa-chart-line"></i> Analytics</a>
                 <a href="#" onclick="showSection('articles')"><i class="fas fa-newspaper"></i> All Articles</a>
                 <a href="#" onclick="showSection('upload')"><i class="fas fa-cloud-upload-alt"></i> Upload New</a>
-                <a href="#" onclick="showSection('settings')"><i class="fas fa-cog"></i> Settings</a>
             </nav>
             <div class="logout">
                 <a href="index.html" target="_blank"><i class="fas fa-external-link-alt"></i> View Live Site</a>
@@ -33,7 +33,7 @@
         <!-- Main Content -->
         <main class="admin-content">
             
-            <!-- DASHBOARD / ANALYTICS SECTION -->
+            <!-- SECTION 1: DASHBOARD (Visible by default because of 'active' class) -->
             <section id="dashboard" class="admin-section active">
                 <header>
                     <h1>Site Analytics</h1>
@@ -51,32 +51,10 @@
                         <p id="total-articles">0</p>
                         <i class="fas fa-file-alt icon-bg"></i>
                     </div>
-                    <div class="stat-card">
-                        <h3>Top Category</h3>
-                        <p id="top-category">-</p>
-                        <i class="fas fa-tag icon-bg"></i>
-                    </div>
-                </div>
-
-                <div class="analytics-tables">
-                    <div class="table-box">
-                        <h3><i class="fas fa-fire" style="color: orange;"></i> Most Viewed Articles</h3>
-                        <table id="most-viewed-table">
-                            <thead><tr><th>Title</th><th>Views</th></tr></thead>
-                            <tbody><!-- Loaded via JS --></tbody>
-                        </table>
-                    </div>
-                    <div class="table-box">
-                        <h3><i class="fas fa-snowflake" style="color: #0085FF;"></i> Least Read Articles</h3>
-                        <table id="least-viewed-table">
-                            <thead><tr><th>Title</th><th>Views</th></tr></thead>
-                            <tbody><!-- Loaded via JS --></tbody>
-                        </table>
-                    </div>
                 </div>
             </section>
 
-            <!-- UPLOAD NEW ARTICLE SECTION -->
+            <!-- SECTION 2: UPLOAD (Hidden by default) -->
             <section id="upload" class="admin-section">
                 <header>
                     <h1>Upload New Article</h1>
@@ -114,7 +92,7 @@
                 </form>
             </section>
 
-            <!-- ALL ARTICLES SECTION -->
+            <!-- SECTION 3: ALL ARTICLES (Hidden by default) -->
             <section id="articles" class="admin-section">
                 <header>
                     <h1>Manage Articles</h1>
@@ -130,7 +108,9 @@
                                 <th>Action</th>
                             </tr>
                         </thead>
-                        <tbody><!-- Loaded via JS --></tbody>
+                        <tbody>
+                            <!-- JavaScript will load data here -->
+                        </tbody>
                     </table>
                 </div>
             </section>
@@ -138,6 +118,7 @@
         </main>
     </div>
 
+    <!-- This script connects the buttons to the logic -->
     <script src="admin.js"></script>
 </body>
 </html>
