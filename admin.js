@@ -1,6 +1,6 @@
 // 1. Initialize Supabase
 const SUPABASE_URL = 'https://hpggjfdvepzqvptfjntt.supabase.co';
-const SUPABASE_KEY = 'PASTE_YOUR_sb_publishable_KEY_HERE'; // Paste your key here
+const SUPABASE_KEY = 'sb_publishable_WvOeTZLzcRBX8bPpcCgg7w_4zIaoKSI'; // Paste your key here
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // 2. Navigation Logic
